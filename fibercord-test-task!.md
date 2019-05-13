@@ -29,3 +29,21 @@
 +-------+----------+------+-----+---------+----------------+
 
 ```
+
+скрипт решение, без джоинов
+```
+<?php
+
+$notices = mysqli_query("SELECT * FROM scms_users_site_notice WHERE is_sended = 0");
+
+foreach ($notices as $notice) {
+    $to      = 'nikitashkarubo7@gmail.com';
+    $subject = 'subject';
+    $message = 'hello';
+    $headers = 'From: nikitashkarubo7@gmail.com' . "\r\n" .
+        'Reply-To: nikitashkarubo7@gmail.com' . "\r\n" .
+        'X-Mailer: PHP/' . phpversion();
+
+    mail($to, $subject, $message, $headers);
+}
+```
