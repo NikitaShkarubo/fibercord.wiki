@@ -28,6 +28,10 @@
 | edate | datetime | YES  |     | NULL    |                |
 +-------+----------+------+-----+---------+----------------+
 
+sql query for adding new fields
+
+ALTER TABLE `scms_users_site_notice` ADD `is_sended` BOOLEAN NULL DEFAULT NULL AFTER `edate`, ADD `send_date` DATETIME NULL DEFAULT NULL AFTER `is_sended`;
+
 ```
 
 скрипт решение, без джоинов
