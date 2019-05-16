@@ -54,6 +54,7 @@ foreach ($notices as $notice) {
         'X-Mailer: PHP/' . phpversion();
 
     mail($to, $subject, $message, $headers);
+    mysqli_query("UPDATE scms_users_site_notice SET is_sended=true, send_date=" . new DateTime('now') . "  WHERE id=" . $notice['id'] .);
 }
 ```
 
